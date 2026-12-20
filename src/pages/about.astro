@@ -1,0 +1,27 @@
+---
+import { GITHUB_URL } from '../consts';
+import Layout from '../layouts/BlogPost.astro';
+---
+
+<Layout
+	title="Sobre"
+	description="Alexsander (@devalexsander) — Engenharia de Software, .NET e Arquiteturas Agênticas."
+	pubDate={new Date('Dec 15 2026')}
+>
+	<p>
+		Olá! Sou o <strong>Alexsander</strong> (<code>@devalexsander</code>). Aqui eu compartilho
+		estudos práticos, provas de conceito e arquiteturas reais combinando <strong>C# / .NET</strong>,
+		sistemas multi-agente e engenharia de software moderna.
+	</p>
+
+	<h2>O que você vai encontrar por aqui</h2>
+	<ul>
+		<li>Tutoriais passo a passo com código real que compila e roda localmente.</li>
+		<li>Experimentos com <strong>Microsoft Agent Framework</strong>, <strong>BMAD-METHOD</strong>, <strong>ACP</strong> e <strong>MCP</strong>.</li>
+		<li>Discussões honestas sobre o que funciona — e quais armadilhas evitar — em produção.</li>
+	</ul>
+
+	<p>
+		Você pode acompanhar meus projetos no <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub (@devalexsander)</a>.
+	</p>
+</Layout>

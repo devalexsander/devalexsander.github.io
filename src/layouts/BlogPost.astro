@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			main {
+				width: 100%;
+				max-width: 100%;
+				margin: 0;
+				padding: 2em 1em 4em 1em;
+			}
+			.hero-image {
+				width: 100%;
+				max-width: 960px;
+				margin: 0 auto 1.5em auto;
+			}
+			.hero-image img {
+				display: block;
+				margin: 0 auto;
+				border-radius: 12px;
+				border: 1px solid var(--border);
+				box-shadow: var(--box-shadow);
+			}
+			.prose {
+				width: 780px;
+				max-width: 100%;
+				margin: auto;
+				color: var(--text);
+			}
+			.title {
+				margin-bottom: 2em;
+				padding: 1.5em 0 0.5em 0;
+				text-align: left;
+			}
+			.title h1 {
+				margin: 0.35em 0 0.45em 0;
+				line-height: 1.2;
+			}
+			.subtitle {
+				color: var(--text-muted);
+				font-size: 1.05em;
+				margin: 0 0 1.25em 0;
+			}
+			.date {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.6em;
+				font-size: 0.85em;
+				color: var(--accent);
+				background: var(--accent-soft);
+				padding: 0.25em 0.75em;
+				border-radius: 999px;
+				border: 1px solid var(--border-strong);
+			}
+			.last-updated-on {
+				font-style: italic;
+				color: var(--text-muted);
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+		<main>
+			<article>
+				{heroImage && (
+					<div class="hero-image">
+						<Image width={1020} height={510} src={heroImage} alt="" />
+					</div>
+				)}
+				<div class="prose">
+					<div class="title">
+						<div class="date">
+							<FormattedDate date={pubDate} />
+							{updatedDate && (
+								<span class="last-updated-on">
+									(Atualizado em <FormattedDate date={updatedDate} />)
+								</span>
+							)}
+						</div>
+						<h1>{title}</h1>
+						<p class="subtitle">{description}</p>
+						<hr />
+					</div>
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

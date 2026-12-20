@@ -1,0 +1,160 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				padding: 1.5em 0 2.5em 0;
+				border-bottom: 1px solid var(--border);
+				margin-bottom: 2.5em;
+			}
+			.eyebrow {
+				display: inline-block;
+				font-size: 0.85em;
+				color: var(--accent);
+				background: var(--accent-soft);
+				border: 1px solid var(--border-strong);
+				padding: 0.2em 0.75em;
+				border-radius: 999px;
+				margin-bottom: 1em;
+			}
+			.hero h1 {
+				font-size: 2.4em;
+				margin: 0 0 0.5em 0;
+			}
+			.hero p {
+				color: var(--text-muted);
+				font-size: 1.08em;
+				max-width: 640px;
+			}
+			.cta-row {
+				display: flex;
+				gap: 1em;
+				margin-top: 1.4em;
+				flex-wrap: wrap;
+			}
+			.btn {
+				display: inline-block;
+				padding: 0.55em 1.15em;
+				border-radius: 8px;
+				font-weight: 700;
+				font-size: 0.92em;
+				text-decoration: none;
+				transition: all 0.15s ease;
+			}
+			.btn-primary {
+				background: #ffffff;
+				color: #050505;
+			}
+			.btn-primary:hover {
+				background: #e4e4e7;
+				color: #050505;
+				text-decoration: none;
+			}
+			.btn-ghost {
+				border: 1px solid var(--border);
+				color: var(--text);
+				background: var(--bg-elevated);
+			}
+			.btn-ghost:hover {
+				border-color: var(--border-strong);
+				color: var(--text-strong);
+				text-decoration: none;
+			}
+			.section-title {
+				font-size: 1.25em;
+				margin: 0 0 1em 0;
+				border: none;
+				padding: 0;
+				color: var(--text-muted);
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				font-size: 0.85em;
+			}
+			.post-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				gap: 1.25em;
+			}
+			.post-card {
+				display: block;
+				padding: 1.5em;
+				border-radius: 12px;
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				text-decoration: none;
+				transition: border-color 0.15s ease, transform 0.15s ease;
+			}
+			.post-card:hover {
+				border-color: var(--border-strong);
+				transform: translateY(-2px);
+				text-decoration: none;
+			}
+			.post-date {
+				font-size: 0.82em;
+				color: var(--accent);
+				margin-bottom: 0.4em;
+			}
+			.post-card h3 {
+				margin: 0 0 0.45em 0;
+				color: var(--text-strong);
+				font-size: 1.3em;
+			}
+			.post-card p {
+				margin: 0;
+				color: var(--text-muted);
+				font-size: 0.95em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero">
+				<span class="eyebrow">@devalexsander</span>
+				<h1>Engenharia de Software, .NET &amp; Agentes de IA na Prática</h1>
+				<p>
+					Guias passo a passo, PoCs reais e aprendizados sobre arquitetura de software,
+					Microsoft Agent Framework, BMAD-METHOD, ACP e automação com IA.
+				</p>
+				<div class="cta-row">
+					<a class="btn btn-primary" href="/blog">Ler artigos</a>
+					<a class="btn btn-ghost" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-title">Últimos artigos</h2>
+				<ul class="post-list">
+					{posts.map((post) => (
+						<li>
+							<a class="post-card" href={`/blog/${post.id}/`}>
+								<div class="post-date">
+									<FormattedDate date={post.data.pubDate} />
+								</div>
+								<h3>{post.data.title}</h3>
+								<p>{post.data.description}</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
